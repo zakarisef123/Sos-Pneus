@@ -1,0 +1,77 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f58963082.webp",
+   "files": [
+    "photo-f58963082-500.webp",
+    "photo-f58963082-960.webp",
+    "photo-f58963082.webp"
+   ],
+   "id": "f58963082",
+   "alt": "Car tire stack 20170516",
+   "by": "Santeri Viinamäki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Car_tire_stack_20170516.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f87364011.webp",
+   "files": [
+    "photo-f87364011-500.webp",
+    "photo-f87364011-960.webp",
+    "photo-f87364011.webp"
+   ],
+   "id": "f87364011",
+   "alt": "Car Tyres",
+   "by": "SAgbley",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Car_Tyres.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f36837716.webp",
+   "files": [
+    "photo-f36837716-500.webp",
+    "photo-f36837716-960.webp",
+    "photo-f36837716.webp"
+   ],
+   "id": "f36837716",
+   "alt": "Wheel balancing",
+   "by": "ProjectManhattan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wheel_balancing.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f4373061-500.webp",
+   "files": [
+    "photo-f4373061-500.webp"
+   ],
+   "id": "f4373061",
+   "alt": "Kreuzschlüssel",
+   "by": "Steffen Heinz Caronna",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kreuzschl%C3%BCssel.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f170813252-960.webp",
+   "files": [
+    "photo-f170813252-500.webp",
+    "photo-f170813252-960.webp"
+   ],
+   "id": "f170813252",
+   "alt": "Dirty car tires stacked in front of mechanic",
+   "by": "PheobeLongneck",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Dirty_car_tires_stacked_in_front_of_mechanic.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
