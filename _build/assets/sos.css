@@ -516,3 +516,12 @@ a{color:inherit}
 .tile-cta .b-call{background:var(--grad-v);color:#111}
 @media (max-width:420px){h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.title,.title>*{min-width:0;max-width:100%}}
 .svc-fig-tall{aspect-ratio:3/4;max-width:380px}
+/* Téléphone : haut de page plus compact, bouton d'appel visible dès l'arrivée */
+@media (max-width:640px){
+  .hero .wrap{padding-block:22px 40px}
+  .hero-txt{gap:13px}
+  .hero h1{font-size:clamp(30px,8.6vw,40px)}
+  .hero p.sub{font-size:16px;line-height:1.5}
+  .hero .actions{margin-top:14px;gap:10px}
+}
+@media (max-width:380px){.hero p.sub{font-size:15px}.hero .label{font-size:12px}}
