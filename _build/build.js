@@ -61,7 +61,7 @@ const CREDITS = 'Photos : Santeri Viinamäki (CC BY-SA 4.0), SAgbley (CC BY-SA 4
 
 // ------------------------------------------------------------ composants
 const v = crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, 'assets', 'sos.css')) + fs.readFileSync(path.join(__dirname, 'assets', 'sos.js'))).digest('hex').slice(0, 8);
-const callBtn = (cls = 'b b-call b-lg b-stack', label = 'Appeler maintenant') => `<a class="${cls}" href="${TEL}"><span style="display:inline-flex;gap:10px;align-items:center">${icon('phone')}${esc(label)}</span><small>${BIZ.phone} · 24h/24</small></a>`;
+const callBtn = (cls = 'b b-call b-lg b-stack', label = 'Appeler maintenant') => `<a class="${cls}" href="${TEL}"><span style="display:inline-flex;gap:10px;align-items:center">${icon('phone')}${esc(label)}</span><small>24h/24 · 7j/7</small></a>`;
 const waBtn = (txt) => `<a class="b b-wa b-lg" href="${WA(txt)}" target="_blank" rel="noopener">${app('wa', 'md')}WhatsApp</a>`;
 const formBtn = (cls = 'b b-teal b-lg', service = '') => `<a class="${cls}" href="/contact/#demande" data-open-form${service ? ` data-service="${esc(service)}"` : ''}>${icon('clipboard-list')}Demander un devis</a>`;
 const actions = (service = '') => `<div class="actions">${callBtn()}${waBtn()}${formBtn('b b-teal b-lg', service)}</div>`;
@@ -77,7 +77,7 @@ const facts = () => `<section class="facts" aria-label="SOS Pneus en bref"><div 
 const tiles = (d, c) => `<ul class="svc four">${SERVICES.map((s, i) => { const where = c ? ` à ${c.label}` : d ? ` ${d.in}` : ''; const wa = `Bonjour SOS Pneus, j'ai besoin d'un service « ${s.name} »${c ? ' à ' + c.label : ''}, je suis à `; return `<li><div class="tile">${s.photo ? `<span class="tile-ph">${photo(s.photo, '(min-width:980px) 300px, (min-width:640px) 50vw, 100vw')}</span>` : ''}<div class="tile-in"><span class="n">${String(i + 1).padStart(2, '0')} · ${esc(s.tag)}</span><span class="ic">${icon(s.icon)}</span><h3><a class="tile-link" href="${svcUrl(s, d)}">${esc(s.name)}${esc(where)}</a></h3><p>${esc(s.hook)}</p>
 <div class="tile-cta"><a class="b b-call" href="${TEL}">${icon('phone')}Appeler</a><a class="b b-wa" href="${WA(wa)}" target="_blank" rel="noopener">${app('wa')}WhatsApp</a><a class="b b-teal" href="/contact/#demande" data-open-form data-service="${esc(s.name)}">${icon('clipboard-list')}Demander un devis</a></div>
 <span class="go">Voir le service${icon('arrow-right')}</span></div></div></li>`; }).join('')}
-<li><a class="tile tile-sos" href="${TEL}"><div class="tile-in"><span class="n">SOS · Urgence</span><span class="ic">${icon('phone-call')}</span><h3>Un doute ? Appelez</h3><p>On vous dit au téléphone quelle intervention il vous faut et à quel prix.</p><span class="go">${BIZ.phone}${icon('arrow-right')}</span></div></a></li></ul>`;
+<li><a class="tile tile-sos" href="${TEL}"><div class="tile-in"><span class="n">SOS · Urgence</span><span class="ic">${icon('phone-call')}</span><h3>Un doute ? Appelez</h3><p>On vous dit au téléphone quelle intervention il vous faut et à quel prix.</p><span class="go">${icon('phone')}Appeler${icon('arrow-right')}</span></div></a></li></ul>`;
 
 const stock = () => `<section class="s s-black" aria-labelledby="stock-t"><div class="wrap">
 <div class="title"><span class="label">En stock dans nos véhicules</span><h2 id="stock-t">Pneus neufs & d'occasion au meilleur prix</h2><p>Un large choix de pneus toutes marques, pour tous les budgets, posés sur place.</p></div>
@@ -90,7 +90,7 @@ const steps = (where = 'où vous êtes') => `<ol class="steps">
 
 const reach = () => `<div class="reach">
 <button type="button" class="js-geo">${app('wa', 'lg')}<span>Ma position sur WhatsApp<small>Votre position GPS exacte, en un geste</small></span></button>
-<a href="${TEL}">${app('phone', 'lg')}<span>Appeler ${BIZ.phone}<small>24h/24 et 7j/7</small></span></a>
+<a href="${TEL}">${app('phone', 'lg')}<span>Appeler SOS Pneus<small>24h/24 et 7j/7</small></span></a>
 <a href="${SMS}">${app('sms', 'lg')}<span>Envoyer un SMS<small>On vous rappelle</small></span></a>
 <p class="reach-msg" aria-live="polite"></p></div>`;
 
@@ -140,7 +140,7 @@ function form(p, service = '') {
 <div class="f-field"><label for="${p}-m">Précisions <span class="f-opt">(facultatif)</span></label><textarea id="${p}-m" name="Message" rows="3" placeholder="Couleur de la voiture, accès, étage du parking…"></textarea></div>
 <label class="f-consent"><input type="checkbox" name="Accord" value="Oui" required><span>J'accepte d'être recontacté au sujet de ma demande. <b>*</b></span></label></fieldset>
 <button class="b b-call b-lg f-submit" type="submit">${icon('send')}Envoyer la demande</button>
-<p class="f-note">Urgence ? Plus rapide par téléphone : <a href="${TEL}">${BIZ.phone}</a></p></form>`;
+<p class="f-note">Urgence ? Plus rapide par téléphone : <a href="${TEL}">${icon('phone')} Appeler</a></p></form>`;
 }
 const formSection = (service = '', t = 'Demandez votre devis') => `<section class="s s-grey" id="demande" aria-labelledby="dv-t"><div class="wrap form-wrap">
 <div><div class="title" style="margin-bottom:20px"><span class="label">Devis gratuit</span><h2 id="dv-t">${t}</h2><p>Réparation, pneu neuf ou d'occasion, montage : décrivez votre besoin, on vous rappelle avec un prix.</p></div>${warn()}</div>
@@ -191,11 +191,11 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="sos-bar"><div class="wrap"><span class="blink" aria-hidden="true"></span>Urgence crevaison 24/7 · <a href="${TEL}">${BIZ.phone}</a></div></div>
+<div class="sos-bar"><div class="wrap"><span class="blink" aria-hidden="true"></span>Urgence crevaison 24/7 · <a href="${TEL}" aria-label="Appeler SOS Pneus">${icon('phone')} Appeler</a></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/images/logo-sos-pneus-256.webp" width="52" height="52" alt=""><span><b>SOS Pneus <span>24/7</span></b><small>Dépannage pneu mobile · Île-de-France</small></span></a>
 <nav class="menu" aria-label="Menu principal"><div class="dd"><a href="/services/"${cur('services')} aria-haspopup="true">Services${icon('chevron-down')}</a><div class="dd-menu"><span class="dd-t">Nos services</span>${SERVICES.map((x) => `<a href="${svcUrl(x)}"><b>${icon(x.icon)}</b><span>${esc(x.name)}<small>${esc(x.tag)}</small></span></a>`).join('')}<a class="dd-all" href="/services/">Tous nos services${icon('arrow-right')}</a></div></div><div class="dd"><a href="/pneu-creve/"${cur('zones')} aria-haspopup="true">Zones${icon('chevron-down')}</a><div class="dd-menu"><span class="dd-t">Départements</span>${DEPTS.map((d) => `<a href="${d.url}"><b>${d.code}</b><span>${esc(d.name)}<small>${citiesOf(d.code).length} ${d.code === '75' ? 'arrondissements' : 'villes'}</small></span></a>`).join('')}<a class="dd-all" href="/pneu-creve/">Toutes les villes${icon('arrow-right')}</a></div></div><a href="/que-faire-pneu-creve/"${cur('guide')}>Pneu crevé ?</a><a href="/faq/"${cur('faq')}>FAQ</a><a href="/contact/"${cur('contact')}>Contact</a></nav>
-<div class="top-cta"><a class="b b-call" href="${TEL}">${icon('phone')}<span>Appeler</span><span class="num">${BIZ.phone}</span></a><button class="burger" type="button" data-open-menu aria-controls="panel" aria-expanded="false" aria-label="Ouvrir le menu">${icon('menu')}</button></div>
+<div class="top-cta"><a class="b b-call" href="${TEL}">${icon('phone')}<span>Appeler</span></a><button class="burger" type="button" data-open-menu aria-controls="panel" aria-expanded="false" aria-label="Ouvrir le menu">${icon('menu')}</button></div>
 </div></header>
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu"><div class="panel-top"><a class="brand" href="/" style="color:#fff"><img src="/images/logo-sos-pneus-256.webp" width="44" height="44" alt=""><b>SOS Pneus <span style="color:var(--crimson)">24/7</span></b></a><button class="burger" type="button" data-close-menu aria-label="Fermer le menu">${icon('x')}</button></div>
 <div class="panel-body"><h3>Services</h3><ul>${SERVICES.map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}${icon('arrow-right')}</a></li>`).join('')}</ul>
@@ -207,14 +207,14 @@ ${p.body}
 </main>
 <footer class="foot"><div class="wrap"><div class="foot-g">
 <div><a class="brand" href="/"><img src="/images/logo-sos-pneus-256.webp" width="52" height="52" alt="" loading="lazy"><span><b>SOS Pneus <span>24/7</span></b></span></a><p style="margin-top:14px">Dépannage pneu mobile en Île-de-France. Pneus neufs et d'occasion, réparation et montage sur place. Basés à ${BIZ.city} (91).</p>
-<p style="margin-top:14px"><a href="${TEL}" style="font:800 22px/1 var(--title);color:#fff">${BIZ.phone}</a><br><a href="tel:${BIZ.phone2Intl}">${BIZ.phone2}</a></p></div>
+<p style="margin-top:16px"><a class="b b-call" href="${TEL}">${icon('phone')}Appeler 24h/24</a></p></div>
 <div><h4>Services</h4><ul>${SERVICES.map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join('')}</ul></div>
 <div><h4>Zones</h4><ul>${DEPTS.map((d) => `<li><a href="${d.url}">Pneu crevé ${esc(d.name)} (${d.code})</a></li>`).join('')}</ul></div>
 <div><h4>Horaires</h4><table class="hours"><tbody>${['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'].map((j) => `<tr><td>${j}</td><td>24h/24</td></tr>`).join('')}</tbody></table></div>
 </div>
 <div class="foot-b"><span>© ${new Date().getFullYear()} ${BIZ.name} · ${BIZ.city}, Île-de-France<br><small>${CREDITS}</small></span><span><a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/mentions-legales/">Mentions légales</a></span></div>
 </div></footer>
-<nav class="mbar" aria-label="Appel rapide"><a class="b b-call b-stack" href="${TEL}"><span style="display:inline-flex;gap:8px;align-items:center">${icon('phone')}Appeler</span><small>${BIZ.phone}</small></a><a class="b b-wa sq" href="${WA()}" target="_blank" rel="noopener" aria-label="WhatsApp">${app('wa')}</a><a class="b b-teal sq" href="/contact/#demande" data-open-form aria-label="Demander un devis">${icon('clipboard-list')}</a></nav>
+<nav class="mbar" aria-label="Appel rapide"><a class="b b-call b-stack" href="${TEL}"><span style="display:inline-flex;gap:8px;align-items:center">${icon('phone')}Appeler</span><small>24h/24</small></a><a class="b b-wa sq" href="${WA()}" target="_blank" rel="noopener" aria-label="WhatsApp">${app('wa')}</a><a class="b b-teal sq" href="/contact/#demande" data-open-form aria-label="Demander un devis">${icon('clipboard-list')}</a></nav>
 ${dialog()}
 <script src="/assets/sos.js?v=${v}" defer></script>
 </body>
@@ -287,7 +287,7 @@ ${callBand()}`,
     add({
       path: svcUrl(s, d), nav: 'services', crumbs: c2,
       title: `${s.name} ${d.in} (${d.code}) · 24h/24 | SOS Pneus 24/7`,
-      desc: `${s.name} ${d.in} (${d.code}) avec SOS Pneus 24/7 : ${s.hook.charAt(0).toLowerCase() + s.hook.slice(1)} Jour et nuit, ☎ ${BIZ.phone}.`,
+      desc: `${s.name} ${d.in} (${d.code}) avec SOS Pneus 24/7 : ${s.hook.charAt(0).toLowerCase() + s.hook.slice(1)} Jour et nuit, avec ou sans rendez-vous.`,
       schema: [qaSchema(f2), { '@context': 'https://schema.org', '@type': 'Service', name: `${s.name} ${d.name}`, provider: { '@id': `${BIZ.domain}/#sos` }, areaServed: { '@type': 'AdministrativeArea', name: `${d.name} (${d.code})` }, url: BIZ.domain + svcUrl(s, d) }],
       body: `${hero({ crumbs: c2, label: `${d.code} · ${d.name}`, h1: `${esc(s.name)} <em>${esc(d.in)}</em>`, sub: `${esc(s.hook)} Nous intervenons ${esc(d.zone)}.`, service: s.name })}
 <section class="s"><div class="wrap cols"><div class="prose"><h2>${esc(s.name)} ${esc(d.in)}</h2><p>${esc(s.text[0][1])}</p>
@@ -320,7 +320,7 @@ for (const d of DEPTS) {
   add({
     path: d.url, nav: 'zones', crumbs: cr,
     title: `Pneu crevé ${d.name} (${d.code}) · dépannage 24h/24 | SOS Pneus 24/7`,
-    desc: `Pneu crevé ${d.in} (${d.code}) ? SOS Pneus 24/7 intervient 24h/24 : réparation, changement, pneus neufs et d'occasion posés sur place. ☎ ${BIZ.phone}`,
+    desc: `Pneu crevé ${d.in} (${d.code}) ? SOS Pneus 24/7 intervient 24h/24 : réparation, changement, pneus neufs et d'occasion posés sur place, avec ou sans rendez-vous.`,
     schema: [qaSchema(faq)],
     body: `${hero({ crumbs: cr, label: `Département ${d.code}`, h1: `Pneu crevé <em>${esc(d.in)}</em>`, sub: `Dépannage pneu mobile 24/7 : ${esc(d.zone)}.` })}
 ${facts()}
@@ -358,7 +358,7 @@ for (const c of CITIES) {
   add({
     path: c.url, nav: 'zones', crumbs: cr,
     title: `Pneu crevé ${c.label} (${cp}) · dépannage 24/7 | SOS Pneus`,
-    desc: `Pneu crevé à ${c.label} ? SOS Pneus 24/7 se déplace jour et nuit : réparation, changement de pneu, pneus neufs et d'occasion posés sur place. ☎ ${BIZ.phone}`,
+    desc: `Pneu crevé à ${c.label} ? SOS Pneus 24/7 se déplace jour et nuit : réparation, changement de pneu, pneus neufs et d'occasion posés sur place, 24h/24.`,
     schema: [qaSchema(faq), { '@context': 'https://schema.org', '@type': 'Service', name: `Dépannage pneu ${c.label}`, provider: { '@id': `${BIZ.domain}/#sos` }, areaServed: { '@type': 'City', name: c.label, address: { '@type': 'PostalAddress', postalCode: c.cp[0], addressLocality: c.label, addressCountry: 'FR' } }, url: BIZ.domain + c.url }],
     body: `${hero({ crumbs: cr, label: `${c.label} · ${cp}`, h1: `Pneu crevé à <em>${esc(c.label)}</em>`, sub: esc(pick(A, c.code)(c)) })}
 ${facts()}
@@ -389,7 +389,7 @@ add({
 <h2>2. Se garer au bon endroit</h2><p>Le plus à droite possible, sur une zone plane et dégagée, loin d'un virage. Sur autoroute, sur la bande d'arrêt d'urgence.</p>
 <h2>3. S'équiper et se protéger</h2><p>Gilet jaune avant de sortir, triangle à 30 mètres si c'est sans danger, passagers à l'abri derrière la glissière.</p>
 <h2>4. Ne pas rouler à plat</h2><p>Rouler sur un pneu dégonflé le rend irréparable en quelques centaines de mètres.</p>
-<h2>5. Appeler SOS Pneus</h2><p>Appelez le <a href="${TEL}">${BIZ.phone}</a> ou envoyez votre position sur WhatsApp. On <a href="${svcUrl(SERVICES[0])}">répare la crevaison</a> ou on <a href="${svcUrl(SERVICES[1])}">change le pneu</a> sur place, avec un <a href="${svcUrl(SERVICES[2])}">pneu neuf</a> ou <a href="${svcUrl(SERVICES[3])}">d'occasion</a>.</p>${warn()}</div>${aside()}</div></section>
+<h2>5. Appeler SOS Pneus</h2><p><a href="${TEL}">Appelez-nous</a> ou envoyez votre position sur WhatsApp. On <a href="${svcUrl(SERVICES[0])}">répare la crevaison</a> ou on <a href="${svcUrl(SERVICES[1])}">change le pneu</a> sur place, avec un <a href="${svcUrl(SERVICES[2])}">pneu neuf</a> ou <a href="${svcUrl(SERVICES[3])}">d'occasion</a>.</p>${warn()}</div>${aside()}</div></section>
 ${qaSection(GUIDE, 'Pneu crevé : vos questions')}${callBand()}`,
 });
 add({
@@ -402,11 +402,11 @@ ${qaSection(FAQ, 'Généralités', false)}${SERVICES.map((s, i) => qaSection(s.f
 });
 add({
   path: '/contact/', nav: 'contact', crumbs: [H, ['Contact', '/contact/']],
-  title: 'Contact et devis : 06 30 57 17 60 | SOS Pneus 24/7',
-  desc: `Appelez SOS Pneus 24/7 au ${BIZ.phone}, écrivez sur WhatsApp ou demandez un devis en ligne. Dépannage pneu 24h/24 en Île-de-France.`,
-  body: `${hero({ crumbs: [H, ['Contact', '/contact/']], label: 'Contact', h1: 'Un pneu à changer ? <em>Parlons-en</em>', sub: `Téléphone : ${BIZ.phone} ou ${BIZ.phone2}. WhatsApp 24h/24.` })}
+  title: 'Contact et devis : dépannage pneu 24h/24 | SOS Pneus 24/7',
+  desc: `Appelez SOS Pneus 24/7, écrivez sur WhatsApp ou demandez un devis en ligne. Dépannage pneu 24h/24 en Île-de-France.`,
+  body: `${hero({ crumbs: [H, ['Contact', '/contact/']], label: 'Contact', h1: 'Un pneu à changer ? <em>Parlons-en</em>', sub: `Par téléphone ou sur WhatsApp, 24h/24 et 7j/7.` })}
 ${formSection()}
-<section class="s s-black"><div class="wrap cols"><div class="prose"><h2>Nous joindre</h2><p>Téléphone : <a href="${TEL}">${BIZ.phone}</a> · <a href="tel:${BIZ.phone2Intl}">${BIZ.phone2}</a></p><p>Basés à ${BIZ.city} (91), nous intervenons dans toute l'Île-de-France, 24h/24 et 7j/7, avec ou sans rendez-vous.</p></div>${reach()}</div></section>${callBand()}`,
+<section class="s s-black"><div class="wrap cols"><div class="prose"><h2>Nous joindre</h2><p><a class="b b-call" href="${TEL}">${icon('phone')}Appeler SOS Pneus</a></p><p>Basés à ${BIZ.city} (91), nous intervenons dans toute l'Île-de-France, 24h/24 et 7j/7, avec ou sans rendez-vous.</p></div>${reach()}</div></section>${callBand()}`,
 });
 add({
   path: '/mentions-legales/', noindex: true, crumbs: [H, ['Mentions légales', '/mentions-legales/']],
