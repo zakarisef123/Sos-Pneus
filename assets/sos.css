@@ -528,3 +528,7 @@ a{color:inherit}
 .sos-bar a{display:inline-flex;align-items:center;gap:6px}.sos-bar .i{width:14px;height:14px}
 .tile .go .i:first-child{width:15px;height:15px}
 .f-note a{display:inline-flex;align-items:center;gap:6px}.f-note .i{width:15px;height:15px}
+.f-submit .app{--s:26px}
+.form-wrap .lead-form,.lead-dialog .lead-form{scroll-margin-top:90px}
+.ld-head .burger{display:grid!important}
+a.b-call,a.b-teal,button.b-call,.prose a.b-call,.foot a.b-call,.prose a.b-teal{color:#111!important;text-decoration:none}

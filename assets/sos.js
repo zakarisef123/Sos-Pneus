@@ -43,7 +43,23 @@
   }
   d.querySelectorAll('[data-lead-form]').forEach(function (f) {
     var pg = f.querySelector('[data-page]'); if (pg) pg.value = location.href;
-    f.addEventListener('submit', function () { var b = f.querySelector('.f-submit'); if (b) { b.disabled = true; b.textContent = 'Envoi en cours…'; } });
+    f.addEventListener('submit', function (e) {
+      if (f.dataset.wa) {
+        // Pas encore d'e-mail : la demande part sur WhatsApp, déjà rédigée
+        e.preventDefault();
+        var lines = ['Bonjour SOS Pneus, voici ma demande de devis :'], seen = {};
+        new FormData(f).forEach(function (v, k) {
+          if (k.charAt(0) === '_' || k === 'Page' || k === 'Accord' || !String(v).trim()) return;
+          if (seen[k] !== undefined) { lines[seen[k]] += ', ' + v; return; }
+          seen[k] = lines.length; lines.push('• ' + k + ' : ' + v);
+        });
+        var url = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+        if (typeof gtag === 'function') gtag('event', 'envoi_formulaire_whatsapp');
+        window.open(url, '_blank') || (location.href = url);
+        return;
+      }
+      var b = f.querySelector('.f-submit'); if (b) { b.disabled = true; b.textContent = 'Envoi en cours…'; }
+    });
   });
   d.querySelectorAll('.f-geo').forEach(function (b) {
     b.addEventListener('click', function () {

@@ -12,7 +12,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const TEL = `tel:${BIZ.phoneIntl}`;
 const WA = (t = "Bonjour SOS Pneus, j'ai besoin d'aide pour un pneu, je suis à ") => `https://wa.me/${BIZ.wa}?text=${encodeURIComponent(t)}`;
 const SMS = `sms:${BIZ.phoneIntl}?&body=${encodeURIComponent("Bonjour SOS Pneus, j'ai un pneu crevé, je suis à ")}`;
-const hasForm = BIZ.formEmail.includes('@');
+const hasEmail = BIZ.formEmail.includes('@');
+const hasForm = true; // formulaire toujours affiché : envoi par e-mail (FormSubmit) si formEmail est renseigné, sinon par WhatsApp
 const hasReviews = !!(BIZ.google.rating && BIZ.google.count && BIZ.google.maps);
 
 // ------------------------------------------------------------ données géographiques
@@ -120,7 +121,7 @@ const reviewsSection = () => (!hasReviews ? '' : `<section class="s" aria-labell
 // ------------------------------------------------------------ formulaire
 const chipsR = (name, items, req) => `<div class="f-choices">${items.map((x, i) => `<label class="f-chip"><input type="radio" name="${name}" value="${esc(x)}"${req && i === 0 ? ' required' : ''}><span>${esc(x)}</span></label>`).join('')}</div>`;
 function form(p, service = '') {
-  return `<form class="lead-form" action="https://formsubmit.co/${BIZ.formEmail}" method="POST" data-lead-form>
+  return `<form class="lead-form" action="${hasEmail ? `https://formsubmit.co/${BIZ.formEmail}` : '#'}" method="POST" data-lead-form${hasEmail ? '' : ` data-wa="${BIZ.wa}"`}>
 <input type="hidden" name="_subject" value="Nouvelle demande — site SOS Pneus 24/7"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="${BIZ.domain}/merci/"><input type="hidden" name="Page" data-page><input type="text" name="_honey" class="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset class="f-step"><legend><span class="f-n">1</span>Vous</legend><div class="f-grid">
 <div class="f-field"><label for="${p}-n">Nom <b>*</b></label><input id="${p}-n" name="Nom" autocomplete="name" required></div>
@@ -131,6 +132,9 @@ function form(p, service = '') {
 <div class="f-field"><label for="${p}-d">Dimension du pneu</label><input id="${p}-d" name="Dimension" placeholder="Ex. 195/65 R15"><small>Écrite sur le flanc du pneu.</small></div>
 <div class="f-field"><label for="${p}-q">Nombre de pneus <b>*</b></label><select id="${p}-q" name="Nombre de pneus" required><option>1</option><option>2</option><option>3</option><option>4</option><option>Je ne sais pas</option></select></div></div>
 <div class="f-field"><span class="f-lbl">Pneu souhaité <b>*</b></span>${chipsR('Type de pneu', ['Neuf', 'Occasion', 'Je fournis le pneu', 'Réparation seulement', 'À conseiller'], true)}</div>
+<div class="f-field"><span class="f-lbl">Pneu(s) concerné(s)</span><div class="f-choices">${['Avant gauche', 'Avant droit', 'Arrière gauche', 'Arrière droit'].map((x) => `<label class="f-chip"><input type="checkbox" name="Position" value="${x}"><span>${x}</span></label>`).join('')}</div></div>
+<div class="f-grid"><div class="f-field"><span class="f-lbl">Écrous antivol ?</span>${chipsR('Écrous antivol', ['Oui, j\'ai la clé', 'Oui, clé perdue', 'Non', 'Je ne sais pas'])}</div>
+<div class="f-field"><span class="f-lbl">Roue de secours ?</span>${chipsR('Roue de secours', ['Oui', 'Galette', 'Non', 'Je ne sais pas'])}</div></div>
 <div class="f-field"><span class="f-lbl">Situation <b>*</b></span>${chipsR('Situation', ['Pneu crevé', 'Pneu éclaté', 'Pneu usé', 'Changement été / hiver', 'Autre'], true)}</div></fieldset>
 <fieldset class="f-step"><legend><span class="f-n">3</span>Où et quand</legend>
 <div class="f-field"><label for="${p}-a">Adresse de l'intervention <b>*</b></label><div class="f-loc"><input id="${p}-a" name="Adresse" autocomplete="street-address" required placeholder="Rue, ville ou repère"><button type="button" class="b b-line f-geo" data-geo="${p}-a">${icon('locate-fixed')}<span>Position</span></button></div><small></small></div>
@@ -139,7 +143,7 @@ function form(p, service = '') {
 <div class="f-field f-when"><label for="${p}-w">Date et heure souhaitées</label><input id="${p}-w" name="Date souhaitée" type="datetime-local"></div>
 <div class="f-field"><label for="${p}-m">Précisions <span class="f-opt">(facultatif)</span></label><textarea id="${p}-m" name="Message" rows="3" placeholder="Couleur de la voiture, accès, étage du parking…"></textarea></div>
 <label class="f-consent"><input type="checkbox" name="Accord" value="Oui" required><span>J'accepte d'être recontacté au sujet de ma demande. <b>*</b></span></label></fieldset>
-<button class="b b-call b-lg f-submit" type="submit">${icon('send')}Envoyer la demande</button>
+<button class="b b-call b-lg f-submit" type="submit">${hasEmail ? `${icon('send')}Envoyer la demande` : `${app('wa')}Envoyer la demande`}</button>${hasEmail ? '' : '<p class="f-note">La demande s\'ouvre dans WhatsApp, déjà rédigée : il ne reste qu\'à appuyer sur Envoyer.</p>'}
 <p class="f-note">Urgence ? Plus rapide par téléphone : <a href="${TEL}">${icon('phone')} Appeler</a></p></form>`;
 }
 const formSection = (service = '', t = 'Demandez votre devis') => `<section class="s s-grey" id="demande" aria-labelledby="dv-t"><div class="wrap form-wrap">
@@ -448,6 +452,6 @@ out('assets/sos.js', fs.readFileSync(path.join(__dirname, 'assets', 'sos.js'), '
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${BIZ.domain}${p.path}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: ${BIZ.domain}/sitemap.xml\n`);
 fs.writeFileSync(MAN, JSON.stringify(written));
-if (!hasForm) console.warn('Formulaire désactivé : renseignez formEmail dans _build/lib/business.js.');
+if (!hasEmail) console.warn('Formulaire envoyé par WhatsApp : renseignez formEmail dans _build/lib/business.js pour un envoi par e-mail.');
 if (!hasReviews) console.warn('Avis Google non affichés : renseignez google.rating / count / maps.');
 console.log(`${pages.length} pages générées (${CITIES.length} villes, ${SERVICES.length * DEPTS.length} services × départements).`);
