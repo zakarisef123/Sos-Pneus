@@ -153,7 +153,7 @@ function layout(p) {
 <meta name="description" content="${esc(p.desc)}">
 <meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0a0a0b">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/images/logo-sos-pneus-256.webp" type="image/webp">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">

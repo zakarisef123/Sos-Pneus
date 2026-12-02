@@ -350,3 +350,95 @@ ul,ol{margin:0;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (max-width:639px){.top-cta .b{display:none}}
 @media (min-width:640px) and (max-width:979px){.svc.four{grid-template-columns:1fr 1fr}}
+
+/* ===================== Thème « Carbone & orange flamme » ===================== */
+:root{
+  --g1:#FFA31A;--g2:#FF5A1F;--flame:#FF8A2A;--grad:linear-gradient(90deg,var(--g1),var(--g2));--grad-v:linear-gradient(180deg,var(--g1),var(--g2));
+  --black:#0a0a0b;--paper:#111114;--ink:#f2f2f2;--ink-2:#a9adb3;--line:#26272c;--grey:#8a8f96;
+  --teal:var(--flame);--teal-d:var(--flame);--teal-l:rgba(255,255,255,.04);--crimson:var(--g2);--crimson-d:#b8400f;
+  --card:#141417;--card-2:#1a1b1f;--edge:#2c2d33;
+}
+body,.s{background:#0d0d0f;color:var(--ink)}
+.s.s-grey{background:#121215}
+.s-black{background-color:#0a0a0b}
+a{color:inherit}
+/* en-tête et bandeau */
+.top{background:rgba(10,10,11,.92);border-bottom-color:#222}
+.brand b{color:#fff}.brand b span{color:var(--flame)}.brand small{color:var(--grey)}
+.brand img{box-shadow:0 0 0 2px #fff}
+.menu a{color:#e8e8e8}.menu a:hover,.menu a[aria-current]{border-bottom-color:var(--flame);color:#fff}
+.burger{background:transparent;color:#fff;border-color:#fff}
+.sos-bar{background:var(--grad);color:#111}.sos-bar a{color:#111;border-color:rgba(0,0,0,.35)}.sos-bar .blink{background:#111}
+/* héros */
+.hero{background-color:#0a0a0b}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 78% 40%,rgba(255,90,31,.2),transparent 60%),radial-gradient(40% 50% at 10% 100%,rgba(255,163,26,.12),transparent 60%)}
+.hero h1 em{display:inline-block;padding-top:.14em;margin-top:-.14em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .label{background:var(--grad);color:#111}
+.label{color:var(--flame)}
+.hero::after{background:var(--grad)}
+.badge img{box-shadow:0 0 0 6px #fff,0 0 70px rgba(255,90,31,.45),0 30px 80px -20px #000}
+.crumbs li+li::before{color:var(--flame)}
+/* boutons */
+.b-call,.b-teal{background:var(--grad-v);color:#111;box-shadow:0 10px 30px -10px rgba(255,90,31,.8),0 4px 0 rgba(0,0,0,.35)}
+.b-call:hover,.b-teal:hover{background:var(--grad-v);filter:brightness(1.08)}
+.b-call:active,.b-teal:active{box-shadow:0 4px 14px -6px rgba(255,90,31,.8),0 1px 0 rgba(0,0,0,.35)}
+.b-wa{background:#18181c;color:#fff;border-color:var(--edge)}.b-wa:hover{border-color:var(--flame)}
+.b-line{color:#fff}
+/* chiffres et titres */
+.facts{background:var(--grad);color:#111}
+.facts li{border-color:rgba(0,0,0,.14)}
+.title h2{color:#fff}.title h2::after{background:var(--grad)}.title p{color:var(--ink-2)}
+.s-black .title p{color:var(--ink-2)}
+/* tuiles services */
+.svc{background:#222327;border-color:#222327}.svc li{background:var(--card)}
+.svc a.tile:hover{background:var(--card-2)}.svc a.tile::before{background:var(--grad)}
+.tile h3{color:#fff}.tile p{color:var(--ink-2)}.tile .n{color:var(--flame)}
+.tile .ic{background:#0a0a0b;color:var(--flame);box-shadow:inset 0 0 0 1px var(--edge)}.tile .go{color:var(--flame)}
+.svc li a[href^="tel:"]{background:linear-gradient(160deg,#1d120b,#0a0a0b)!important}
+.svc li a[href^="tel:"] .ic{background:var(--grad-v)!important;color:#111!important}
+/* étapes */
+.steps li,.s:not(.s-black) .steps li{border-top-color:var(--line)}
+.steps li::before{background:var(--grad-v);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps p,.s:not(.s-black) .steps p{color:var(--ink-2)}
+/* stock */
+.stock .cap span{color:var(--flame)}
+/* textes longs, encadrés */
+.prose h2,.prose h3{color:#fff}.prose p,.prose li{color:var(--ink-2)}.prose a{color:var(--flame)}
+.aside{background:var(--card);border-color:var(--edge);color:#fff}.aside li .i{color:var(--flame)}
+.warn{background:#1c140d;color:#e9dccb;border-left-color:var(--flame)}.warn .i{color:var(--flame)}
+/* zones et villes */
+.zone{background:var(--card);border-color:var(--line)}.zone .no{color:#fff}.zone b{color:#fff}.zone small{color:var(--ink-2)}
+.zone:hover{border-color:var(--flame)}.zone[aria-current]{border-color:var(--g2)}.zone[aria-current] .no{color:var(--flame)}
+.chips a,.chips span{background:var(--card);border-color:var(--line);color:#e8e8e8}.chips a:hover{border-color:var(--flame);background:var(--card-2)}
+.chips.plain span{background:none;color:var(--ink-2)}
+/* FAQ, liens */
+.qa{border-top-color:#fff}.qa details{border-bottom-color:var(--line)}.qa summary{color:#fff}.qa .a{color:var(--ink-2)}
+.qa summary::after,.s-black .qa summary::after{background:var(--grad-v);color:#111}
+.qa details[open] summary::after{background:#fff;color:#111}
+.more a{border-bottom-color:var(--line);color:#fff}.more a:hover{color:var(--flame)}.more .i{color:var(--flame)}
+/* contact rapide */
+.reach a,.reach button{border-color:var(--edge)}.reach a:hover,.reach button:hover{border-color:var(--flame);background:rgba(255,138,42,.06)}
+/* appel final */
+.call{background:var(--grad);color:#111}.call::before{opacity:.35}
+.call .b{background:#0a0a0b;color:#fff;box-shadow:0 12px 30px -12px #000}.call .b small{color:#bbb}
+/* pied de page */
+.foot{background-color:#070708}.foot h4{color:var(--flame)}.foot a:hover{color:var(--flame)}
+/* menu mobile, barre du bas */
+.panel{background:#0a0a0b}.panel h3{color:var(--flame)}.panel a .i{color:var(--flame)}
+.mbar{background:#0a0a0b;border-top:3px solid var(--g2)}
+/* formulaire */
+.lead-form{background:var(--card);color:var(--ink);border-color:var(--edge)}
+.f-step legend{border-top-color:var(--line);color:#fff}
+.f-n{background:var(--grad-v);color:#111}
+.lead-form input:not([type=radio]):not([type=checkbox]),.lead-form select,.lead-form textarea{background:#0d0d0f;border-color:var(--edge);color:#fff}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{border-color:var(--flame);background:#0d0d0f}
+.lead-form input::placeholder,.lead-form textarea::placeholder{color:#6d7178}
+.f-chip span{background:#0d0d0f;border-color:var(--edge);color:#e8e8e8}
+.f-chip input:checked+span{background:var(--grad-v);border-color:transparent;color:#111}
+.f-consent{color:var(--ink-2)}.f-consent input{accent-color:var(--g2)}
+.f-note a{color:var(--flame)}
+.lead-dialog{background:var(--card)}
+.ld-body .lead-form{background:transparent}
+.skip{background:var(--flame);color:#111}
+:focus-visible{outline-color:var(--flame)}
+::selection{background:var(--g2);color:#111}
