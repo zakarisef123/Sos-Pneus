@@ -47,9 +47,15 @@ const svcUrl = (s, d) => (d ? `/services/${s.slug}/${d.slug}/` : `/services/${s.
 const PH = {
   'pneus-neufs': { src: '/assets/img/photo-f58963082-960.webp', set: '/assets/img/photo-f58963082-500.webp 500w, /assets/img/photo-f58963082-960.webp 960w', w: 960, h: 1279, alt: 'Pile de quatre pneus neufs montés sur jantes dans un atelier' },
   'pneus-occasion': { src: '/assets/img/photo-f87364011-960.webp', set: '/assets/img/photo-f87364011-500.webp 500w, /assets/img/photo-f87364011-960.webp 960w', w: 960, h: 638, alt: 'Piles de pneus d\'occasion de voiture' },
+  crevaison: { src: '/images/services/pneu-creve-cric.webp', w: 392, h: 220, alt: 'Pneu crevé à plat sur une voiture, cric et clé posés au sol' },
+  atelier: { src: '/images/services/changement-pneu-atelier.webp', w: 330, h: 220, alt: 'Technicien démontant la roue d\'une voiture levée pour changer le pneu' },
+  'neufs-rayon': { src: '/images/services/pneus-neufs-rayon.webp', w: 165, h: 220, alt: 'Rayonnages de pneus neufs étiquetés' },
+  'occasion-pile': { src: '/images/services/pneus-occasion-pile.webp', w: 392, h: 220, alt: 'Piles de pneus d\'occasion contrôlés' },
+  'cle-choc': { src: '/images/services/cle-a-choc-roue.webp', w: 330, h: 220, alt: 'Technicien serrant une roue à la clé à choc' },
+  'route-nuit': { src: '/images/sos-route-nuit-960.webp', w: 960, h: 362, alt: 'Route éclairée la nuit, dépannage pneu 24h/24' },
   equilibrage: { src: '/assets/img/photo-f36837716-960.webp', set: '/assets/img/photo-f36837716-500.webp 500w, /assets/img/photo-f36837716-960.webp 960w', w: 960, h: 540, alt: 'Machine d\'équilibrage de roues avec un pneu' },
 };
-const photo = (k, sizes = '(min-width:640px) 33vw, 100vw') => { const p = PH[k]; return `<img src="${p.src}" srcset="${p.set}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" loading="lazy" decoding="async">`; };
+const photo = (k, sizes = '(min-width:640px) 33vw, 100vw') => { const p = PH[k]; return `<img src="${p.src}"${p.set ? ` srcset="${p.set}" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" loading="lazy" decoding="async">`; };
 const CREDITS = 'Photos : Santeri Viinamäki (CC BY-SA 4.0), SAgbley (CC BY-SA 4.0), ProjectManhattan (CC BY-SA 3.0), via Wikimedia Commons.';
 
 // ------------------------------------------------------------ composants
@@ -67,8 +73,10 @@ const crumbsHtml = (cr) => `<nav class="crumbs" aria-label="Fil d'Ariane"><ol>${
 const facts = () => `<section class="facts" aria-label="SOS Pneus en bref"><div class="wrap"><ul>
 <li><b>24/7</b><span>Jour et nuit</span></li><li><b>100 %</b><span>Mobile</span></li><li><b>Neufs</b><span>& occasion en stock</span></li><li><b>8 dép.</b><span>Île-de-France</span></li></ul></div></section>`;
 
-const tiles = (d, c) => `<ul class="svc four">${SERVICES.map((s, i) => `<li><a class="tile" href="${svcUrl(s, d)}"><span class="n">${String(i + 1).padStart(2, '0')} · ${esc(s.tag)}</span><span class="ic">${icon(s.icon)}</span><h3>${esc(s.name)}${c ? ` à ${esc(c.label)}` : d ? ` ${esc(d.in)}` : ''}</h3><p>${esc(s.hook)}</p><span class="go">Voir le service${icon('arrow-right')}</span></a></li>`).join('')}
-<li><a class="tile" href="${TEL}" style="background:var(--black);color:#fff"><span class="n" style="color:var(--teal)">SOS · Urgence</span><span class="ic" style="background:var(--crimson);color:#fff">${icon('phone-call')}</span><h3>Un doute ? Appelez</h3><p style="color:#c8cfd3">On vous dit au téléphone quelle intervention il vous faut et à quel prix.</p><span class="go" style="color:var(--teal)">${BIZ.phone}${icon('arrow-right')}</span></a></li></ul>`;
+const tiles = (d, c) => `<ul class="svc four">${SERVICES.map((s, i) => { const where = c ? ` à ${c.label}` : d ? ` ${d.in}` : ''; const wa = `Bonjour SOS Pneus, j'ai besoin d'un service « ${s.name} »${c ? ' à ' + c.label : ''}, je suis à `; return `<li><div class="tile">${s.photo ? `<span class="tile-ph">${photo(s.photo, '(min-width:980px) 300px, (min-width:640px) 50vw, 100vw')}</span>` : ''}<div class="tile-in"><span class="n">${String(i + 1).padStart(2, '0')} · ${esc(s.tag)}</span><span class="ic">${icon(s.icon)}</span><h3><a class="tile-link" href="${svcUrl(s, d)}">${esc(s.name)}${esc(where)}</a></h3><p>${esc(s.hook)}</p>
+<div class="tile-cta"><a class="b b-call" href="${TEL}">${icon('phone')}Appeler</a><a class="b b-wa" href="${WA(wa)}" target="_blank" rel="noopener">${app('wa')}WhatsApp</a><a class="b b-teal" href="/contact/#demande" data-open-form data-service="${esc(s.name)}">${icon('clipboard-list')}Demander un devis</a></div>
+<span class="go">Voir le service${icon('arrow-right')}</span></div></div></li>`; }).join('')}
+<li><a class="tile tile-sos" href="${TEL}"><div class="tile-in"><span class="n">SOS · Urgence</span><span class="ic">${icon('phone-call')}</span><h3>Un doute ? Appelez</h3><p>On vous dit au téléphone quelle intervention il vous faut et à quel prix.</p><span class="go">${BIZ.phone}${icon('arrow-right')}</span></div></a></li></ul>`;
 
 const stock = () => `<section class="s s-black" aria-labelledby="stock-t"><div class="wrap">
 <div class="title"><span class="label">En stock dans nos véhicules</span><h2 id="stock-t">Pneus neufs & d'occasion au meilleur prix</h2><p>Un large choix de pneus toutes marques, pour tous les budgets, posés sur place.</p></div>
@@ -86,6 +94,17 @@ const reach = () => `<div class="reach">
 <p class="reach-msg" aria-live="polite"></p></div>`;
 
 const zonesList = (active) => `<ul class="zones">${DEPTS.map((d) => `<li><a class="zone" href="${d.url}"${d.code === active ? ' aria-current="page"' : ''}><span class="no">${d.code}</span><b>${esc(d.name)}</b><small>${citiesOf(d.code).length} villes · ${esc(d.code === '75' ? 'tous les arrondissements' : 'tout le département')}</small></a></li>`).join('')}</ul>`;
+
+const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'idf-map.json'), 'utf8'));
+const LBL = { '92': [-16, 2], '93': [16, -4], '94': [14, 12] };
+function idfMap(active) {
+  const order = ['77', '78', '91', '95', '94', '93', '92', '75'];
+  const paths = order.map((k) => `<a href="${deptBy[k].url}" class="map-dep${k === active ? ' is-on' : ''}" aria-label="Pneu crevé ${esc(deptBy[k].name)} (${k})"><path d="${MAP.deps[k].d}"/></a>`).join('');
+  const labels = order.map((k) => { const m = MAP.deps[k], o = LBL[k] || [0, 0]; return `<text x="${m.cx + o[0]}" y="${m.cy + o[1] + 4}" class="map-lbl${['75', '92', '93', '94'].includes(k) ? ' sm' : ''}">${k}</text>`; }).join('');
+  const base = `<circle cx="${MAP.deps['91'].cx + 8}" cy="${MAP.deps['91'].cy - 34}" r="6" class="map-base"/><circle cx="${MAP.deps['91'].cx + 8}" cy="${MAP.deps['91'].cy - 34}" r="6" class="map-pulse"/>`;
+  return `<figure class="idf-map"><svg viewBox="-10 -10 ${MAP.w + 20} ${MAP.h + 20}" role="img" aria-label="Carte des départements d'Île-de-France desservis par SOS Pneus 24/7"><defs><linearGradient id="mapg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8FF5A"/><stop offset="1" stop-color="#8FD400"/></linearGradient></defs>${paths}<g aria-hidden="true">${base}${labels}</g></svg><figcaption class="map-leg"><span class="map-dot"></span>Basés à ${BIZ.city} (91) · cliquez sur un département</figcaption></figure>`;
+}
+const mapBlock = (active) => `<div class="map-split"><div>${idfMap(active)}</div>${zonesList(active)}</div>`;
 
 const qa = (items) => `<div class="qa">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="a">${esc(a)}</div></details>`).join('')}</div>`;
 const qaSchema = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -224,7 +243,7 @@ ${facts()}
 <section class="s" aria-labelledby="svc-t"><div class="wrap"><div class="title"><span class="label">Nos services</span><h2 id="svc-t">Tout se fait sur place, sans vous déplacer</h2><p>Nos véhicules professionnels permettent de réparer, remplacer, monter et équilibrer vos pneus là où est votre voiture.</p></div>${tiles()}</div></section>
 ${stock()}
 <section class="s" aria-labelledby="how-t"><div class="wrap"><div class="title"><span class="label">Comment ça marche</span><h2 id="how-t">Trois étapes, et vous repartez</h2></div>${steps()}</div></section>
-<section class="s s-grey" aria-labelledby="z-t"><div class="wrap"><div class="title"><span class="label">Zones d'intervention rapide</span><h2 id="z-t">Paris et les 7 départements d'Île-de-France</h2><p>Basés à ${BIZ.city} (91), nos techniciens se déplacent dans toute la région.</p></div>${zonesList()}
+<section class="s s-grey" aria-labelledby="z-t"><div class="wrap"><div class="title"><span class="label">Zones d'intervention rapide</span><h2 id="z-t">Paris et les 7 départements d'Île-de-France</h2><p>Basés à ${BIZ.city} (91), nos techniciens se déplacent dans toute la région.</p></div>${mapBlock()}
 <h3 style="font-size:20px;margin:36px 0 14px">Villes les plus demandées</h3><ul class="chips">${[...citiesOf('91').slice(0, 10), ...CITIES.filter((c) => !c.arr && c.dep !== '91').sort(byPop).slice(0, 12)].map((c) => `<li><a href="${c.url}">${esc(c.label)}</a></li>`).join('')}<li><a href="/pneu-creve/"><b>Toutes les villes →</b></a></li></ul></div></section>
 <section class="s s-black" aria-labelledby="r-t"><div class="wrap cols"><div><div class="title"><span class="label">Le plus rapide</span><h2 id="r-t">Dites-nous où vous êtes</h2><p>Un geste suffit : votre position GPS part sur WhatsApp, le technicien arrive au bon endroit. Pensez à indiquer la dimension de votre pneu (écrite sur le flanc).</p></div>${warn()}</div>${reach()}</div></section>
 ${reviewsSection()}
@@ -251,7 +270,7 @@ for (const s of SERVICES) {
     schema: [qaSchema(faq), { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.desc, provider: { '@id': `${BIZ.domain}/#sos` }, areaServed: { '@type': 'State', name: 'Île-de-France' }, url: BIZ.domain + svcUrl(s) }],
     body: `${hero({ crumbs: cr, label: s.tag, h1: esc(s.h1), sub: esc(s.hook) + ' Partout en Île-de-France, 24h/24.', service: s.name })}
 ${facts()}
-<section class="s"><div class="wrap cols"><div class="prose">${s.photo ? `<figure style="margin:0 0 10px;border-radius:6px;overflow:hidden;aspect-ratio:16/9">${photo(s.photo, '(min-width:980px) 60vw, 100vw').replace('<img ', '<img style="width:100%;height:100%;object-fit:cover" ')}</figure>` : ''}
+<section class="s"><div class="wrap cols"><div class="prose">${s.photo ? `<figure class="svc-fig">${photo(s.photo, '(min-width:980px) 520px, 100vw')}</figure>` : ''}
 ${s.text.map(([t, p]) => `<h2>${esc(t)}</h2><p>${esc(p)}</p>`).join('')}${warn()}</div>${aside(s)}</div></section>
 <section class="s s-black"><div class="wrap"><div class="title"><span class="label">Le déroulé</span><h2>${esc(s.name)} : comment ça se passe</h2></div>${steps()}</div></section>
 <section class="s s-grey"><div class="wrap"><div class="title"><span class="label">Partout en Île-de-France</span><h2>${esc(s.name)} par département</h2></div><ul class="zones">${DEPTS.map((d) => `<li><a class="zone" href="${svcUrl(s, d)}"><span class="no">${d.code}</span><b>${esc(d.name)}</b><small>${esc(s.name)}</small></a></li>`).join('')}</ul></div></section>
@@ -287,7 +306,7 @@ add({
   title: 'Pneu crevé en Île-de-France : nos zones d\'intervention | SOS Pneus 24/7',
   desc: `SOS Pneus 24/7 intervient pour votre pneu crevé à Paris et dans les 7 départements d'Île-de-France : ${CITIES.length} villes desservies, 24h/24.`,
   body: `${hero({ crumbs: [H, ['Pneu crevé : zones', '/pneu-creve/']], label: 'Zones d\'intervention', h1: 'Pneu crevé ? On vient <em>partout en Île-de-France</em>', sub: `Paris, 91, 92, 93, 94, 95, 77 et 78 : ${CITIES.length} villes desservies jour et nuit.` })}
-<section class="s"><div class="wrap">${zonesList()}</div></section>
+<section class="s"><div class="wrap">${mapBlock()}</div></section>
 ${DEPTS.map((d, i) => `<section class="s${i % 2 ? '' : ' s-grey'}" style="padding-block:52px"><div class="wrap"><div class="title" style="margin-bottom:20px"><h2 style="font-size:clamp(24px,3vw,32px)"><a href="${d.url}" style="text-decoration:none">${d.code} · ${esc(d.name)}</a></h2></div><ul class="chips">${citiesOf(d.code).map((c) => `<li><a href="${c.url}">${esc(c.label)}</a></li>`).join('')}</ul></div></section>`).join('')}
 ${callBand()}`,
 });
@@ -307,7 +326,7 @@ ${facts()}
 <section class="s"><div class="wrap"><div class="title"><span class="label">${esc(d.name)}</span><h2>Nos services ${esc(d.in)}</h2></div>${tiles(d)}</div></section>
 <section class="s s-grey"><div class="wrap"><div class="title"><span class="label">Villes desservies</span><h2>Pneu crevé dans les villes ${esc(d.de)}</h2></div><ul class="chips">${dc.map((c) => `<li><a href="${c.url}">${esc(c.label)}</a></li>`).join('')}</ul>
 </div></section>
-<section class="s"><div class="wrap"><div class="title"><span class="label">Autres départements</span><h2>Partout en Île-de-France</h2></div>${zonesList(d.code)}</div></section>
+<section class="s"><div class="wrap"><div class="title"><span class="label">Autres départements</span><h2>Partout en Île-de-France</h2></div>${mapBlock(d.code)}</div></section>
 ${qaSection(faq, `Pneu crevé ${esc(d.in)} : FAQ`)}
 ${callBand(`Pneu crevé ${esc(d.in)} ? Appelez`)}`,
   });
@@ -348,6 +367,7 @@ ${facts()}
 <p>On intervient aussi ${c.arr ? 'dans les arrondissements voisins' : 'dans les communes voisines'} : ${nb.map((x) => { const pg = pageOf(x); return pg ? `<a href="${pg.url}">${esc(pg.label)}</a>` : esc(x.label); }).join(', ')}.</p>
 <p>Besoin d'un pneu ? Choisissez un <a href="${svcUrl(SERVICES[2], d)}">pneu neuf</a> ou un <a href="${svcUrl(SERVICES[3], d)}">pneu d'occasion contrôlé</a>, monté et équilibré sur place.</p>${warn()}</div>${aside()}</div></section>
 <section class="s s-black"><div class="wrap cols"><div><div class="title"><span class="label">Le plus rapide</span><h2>Votre position en un geste</h2></div>${steps(`à ${c.label}`)}</div>${reach()}</div></section>
+<section class="s s-grey"><div class="wrap"><div class="title"><span class="label">Zone d'intervention</span><h2>${esc(c.label)} et toute l'Île-de-France</h2></div>${mapBlock(d.code)}</div></section>
 ${formSection('', `Devis à ${esc(c.label)}`)}
 ${qaSection(faq, `Pneu crevé à ${esc(c.label)} : FAQ`, false)}
 ${moreLinks(`Autour de ${esc(c.label)}`, [...nb.map(pageOf).filter(Boolean).slice(0, 5).map((x) => [`Pneu crevé ${x.label}`, x.url]), [`Pneu crevé ${d.in}`, d.url]])}

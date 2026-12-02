@@ -394,8 +394,8 @@ a{color:inherit}
 .svc a.tile:hover{background:var(--card-2)}.svc a.tile::before{background:var(--grad)}
 .tile h3{color:#fff}.tile p{color:var(--ink-2)}.tile .n{color:var(--flame)}
 .tile .ic{background:#0a0a0b;color:var(--flame);box-shadow:inset 0 0 0 1px var(--edge)}.tile .go{color:var(--flame)}
-.svc li a[href^="tel:"]{background:linear-gradient(160deg,#12170a,#0a0a0b)!important}
-.svc li a[href^="tel:"] .ic{background:var(--grad-v)!important;color:#111!important}
+.svc li>a[href^="tel:"]{background:linear-gradient(160deg,#12170a,#0a0a0b)!important}
+.svc li>a[href^="tel:"] .ic{background:var(--grad-v)!important;color:#111!important}
 /* étapes */
 .steps li,.s:not(.s-black) .steps li{border-top-color:var(--line)}
 .steps li::before{background:var(--grad-v);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -467,3 +467,51 @@ a{color:inherit}
 @keyframes hero-zoom{from{transform:scale(1.08)}}
 .hero-photo::before{z-index:-1;background:linear-gradient(90deg,rgba(10,10,11,.94) 0%,rgba(10,10,11,.78) 45%,rgba(10,10,11,.35) 100%),linear-gradient(0deg,rgba(10,10,11,.85),transparent 45%),radial-gradient(60% 70% at 78% 40%,rgba(143,212,0,.18),transparent 60%)!important}
 @media (max-width:979px){.hero-photo::before{background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.86) 55%,rgba(10,10,11,.96) 100%)!important}}
+
+/* ===================== Cartes services : photo + 3 boutons ===================== */
+.svc .tile{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--card,#141417);transition:background-color .25s;text-decoration:none}
+.svc .tile::before{content:"";position:absolute;left:0;top:0;z-index:3;width:100%;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.svc .tile:hover{background:var(--card-2,#1a1b1f)}
+.svc .tile:hover::before{transform:none}
+.tile-ph{display:block;aspect-ratio:16/10;overflow:hidden;background:#0a0a0b}
+.tile-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tile:hover .tile-ph img{transform:scale(1.03)}
+.tile-in{position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px 22px}
+.tile-ph+.tile-in .ic{margin-top:-49px;border:3px solid var(--card,#141417);width:58px;height:58px}
+.tile-link{color:inherit;text-decoration:none}
+.tile-link::after{content:"";position:absolute;inset:0;z-index:1}
+.svc .tile .tile-in{position:static}
+.tile-cta{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.tile-cta .b{min-height:44px;padding:0 10px;font-size:13px;box-shadow:none;gap:7px}
+.tile-cta .b .i{width:16px;height:16px}
+.tile-cta .b .app{--s:20px}
+.tile-cta .b-teal{grid-column:1/-1}
+.tile .go{position:relative;z-index:2;margin-top:4px}
+.tile-sos{background:linear-gradient(160deg,#12170a,#0a0a0b)!important;color:#fff}
+.tile-sos .ic{background:var(--grad-v)!important;color:#111!important}
+.tile-sos p{color:var(--ink-2)}
+.svc-fig{margin:0 0 10px;max-width:520px;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#0a0a0b}
+.svc-fig img{width:100%;height:100%;object-fit:cover}
+
+/* ===================== Carte interactive Île-de-France ===================== */
+.map-split{display:grid;gap:28px;align-items:center}
+.idf-map{margin:0}
+.idf-map svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.map-dep path{fill:#1c1d22;stroke:#0a0a0b;stroke-width:2.5;stroke-linejoin:round;transition:fill .25s}
+.map-dep:hover path,.map-dep:focus-visible path{fill:url(#mapg)}
+.map-dep.is-on path{fill:#8FD400}
+.map-dep:focus-visible{outline:none}
+.map-lbl{font:800 24px var(--title);fill:#fff;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0a0a0b;stroke-width:4px}
+.map-lbl.sm{font-size:14px;stroke-width:3px}
+.map-base{fill:#E8FF5A}
+.map-pulse{fill:#E8FF5A;transform-box:fill-box;transform-origin:center;animation:mpulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes mpulse{0%{opacity:.9;transform:scale(.6)}70%{opacity:0;transform:scale(3.4)}100%{opacity:0}}
+.map-leg{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+.map-dot{width:10px;height:10px;border-radius:50%;background:#E8FF5A;box-shadow:0 0 0 4px rgba(232,255,90,.2)}
+.map-split .zones{grid-template-columns:1fr 1fr}
+@media (min-width:980px){.map-split{grid-template-columns:1fr 1fr;gap:56px}.map-split .zones{grid-template-columns:1fr 1fr}.map-split .zone{grid-template-columns:auto 1fr}.map-split .zone .no{grid-row:span 2;font-size:36px;min-width:52px}}
+@media (max-width:420px){.map-split .zones{grid-template-columns:1fr}}
+
+.tile-ph+.tile-in .ic{order:-1}
+.tile-cta .b-call{background:var(--grad-v);color:#111}
+@media (max-width:420px){h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.title,.title>*{min-width:0;max-width:100%}}

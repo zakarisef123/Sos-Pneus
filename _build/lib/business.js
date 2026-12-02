@@ -22,7 +22,7 @@ const BIZ = {
 
 const SERVICES = [
   {
-    slug: 'reparation-pneu-creve', icon: 'wrench', photo: '',
+    slug: 'reparation-pneu-creve', icon: 'wrench', photo: 'crevaison',
     name: 'Réparation de pneu crevé', tag: 'Crevaison',
     h1: 'Réparation de pneu crevé sur place',
     title: 'Réparation de pneu crevé sur place, 24h/24',
@@ -41,7 +41,7 @@ const SERVICES = [
     ],
   },
   {
-    slug: 'changement-pneu', icon: 'disc-3', photo: '',
+    slug: 'changement-pneu', icon: 'disc-3', photo: 'atelier',
     name: 'Changement de pneu', tag: 'Remplacement',
     h1: 'Changement de pneu sur place',
     title: 'Changement de pneu sur place, sans rendez-vous',
@@ -60,7 +60,7 @@ const SERVICES = [
     ],
   },
   {
-    slug: 'pneus-neufs', icon: 'package', photo: 'pneus-neufs',
+    slug: 'pneus-neufs', icon: 'package', photo: 'neufs-rayon',
     name: 'Pneus neufs', tag: 'Vente et pose',
     h1: 'Pneus neufs livrés et posés sur place',
     title: 'Pneus neufs toutes marques, posés à domicile',
@@ -79,7 +79,7 @@ const SERVICES = [
     ],
   },
   {
-    slug: 'pneus-occasion', icon: 'recycle', photo: 'pneus-occasion',
+    slug: 'pneus-occasion', icon: 'recycle', photo: 'occasion-pile',
     name: 'Pneus d\'occasion', tag: 'Petit budget',
     h1: 'Pneus d\'occasion contrôlés et posés sur place',
     title: 'Pneus d\'occasion contrôlés, pas chers, posés sur place',
@@ -117,7 +117,7 @@ const SERVICES = [
     ],
   },
   {
-    slug: 'urgence-crevaison-24-7', icon: 'siren', photo: '',
+    slug: 'urgence-crevaison-24-7', icon: 'siren', photo: 'route-nuit',
     name: 'Urgence crevaison 24/7', tag: 'Jour et nuit',
     h1: 'Urgence crevaison 24h/24, 7j/7',
     title: 'Urgence crevaison 24h/24 et 7j/7 en Île-de-France',
@@ -136,7 +136,7 @@ const SERVICES = [
     ],
   },
   {
-    slug: 'domicile-bureau-route', icon: 'truck', photo: '',
+    slug: 'domicile-bureau-route', icon: 'truck', photo: 'cle-choc',
     name: 'À domicile, au bureau ou sur la route', tag: '100 % mobile',
     h1: 'Dépannage pneu à domicile, au bureau ou sur la route',
     title: 'Dépannage pneu à domicile, au bureau ou sur la route',
