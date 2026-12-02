@@ -7,8 +7,6 @@ const BIZ = {
   domain: 'https://sospneus247.com',
   phone: '06 30 57 17 60',
   phoneIntl: '+33630571760',
-  phone2: '06 30 05 64 73',
-  phone2Intl: '+33630056473',
   wa: '33630571760',
   city: 'Draveil',
   geo: { lat: 48.6847, lng: 2.4147 },
