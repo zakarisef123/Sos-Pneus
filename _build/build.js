@@ -60,7 +60,7 @@ const formBtn = (cls = 'b b-teal b-lg', service = '') => `<a class="${cls}" href
 const actions = (service = '') => `<div class="actions">${callBtn()}${waBtn()}${formBtn('b b-teal b-lg', service)}</div>`;
 
 function hero({ crumbs, label, h1, sub, small = true, extra = '', service = '' }) {
-  return `<section class="hero${small ? ' hero-small' : ''}"><div class="wrap"><div class="hero-txt enter">
+  return `<section class="hero hero-photo${small ? ' hero-small' : ''}"><picture class="hero-bg" aria-hidden="true"><source media="(max-width: 700px)" srcset="/images/sos-route-nuit-mobile.webp"><img src="/images/sos-route-nuit-1600.webp" srcset="/images/sos-route-nuit-960.webp 960w, /images/sos-route-nuit-1600.webp 1600w" sizes="100vw" width="1600" height="603" alt="" fetchpriority="high"></picture><div class="wrap"><div class="hero-txt enter">
 ${crumbs ? crumbsHtml(crumbs) : ''}<span class="label">${esc(label)}</span><h1>${h1}</h1><p class="sub">${sub}</p>${actions(service)}${extra}</div></div></section>`;
 }
 const crumbsHtml = (cr) => `<nav class="crumbs" aria-label="Fil d'Ariane"><ol>${cr.map(([n, u], i) => (i === cr.length - 1 ? `<li><span aria-current="page">${esc(n)}</span></li>` : `<li><a href="${u}">${esc(n)}</a></li>`)).join('')}</ol></nav>`;
@@ -212,7 +212,7 @@ add({
   title: 'SOS Pneus 24/7 · Pneu crevé ? Dépannage pneu 24h/24 en Île-de-France',
   desc: 'Pneu crevé ? SOS Pneus 24/7 intervient jour et nuit à Paris et dans toute l\'Île-de-France : réparation, changement de pneu, pneus neufs et d\'occasion posés sur place.',
   schema: [qaSchema(FAQ)],
-  body: `<section class="hero"><div class="wrap"><div class="hero-txt enter">
+  body: `<section class="hero hero-photo"><picture class="hero-bg" aria-hidden="true"><source media="(max-width: 700px)" srcset="/images/sos-route-nuit-mobile.webp"><img src="/images/sos-route-nuit-1600.webp" srcset="/images/sos-route-nuit-960.webp 960w, /images/sos-route-nuit-1600.webp 1600w, /images/sos-route-nuit-2400.webp 2400w" sizes="100vw" width="1600" height="603" alt="" fetchpriority="high"></picture><div class="wrap"><div class="hero-txt enter">
 <span class="label">🆘 Urgence crevaison</span>
 <h1>Pneu crevé ? <em>Dépannage 24/7</em> à Paris et en Île-de-France</h1>
 <p class="sub">Pneus neufs & d'occasion au meilleur prix. On intervient à domicile, au bureau ou sur la route, avec ou sans rendez-vous.</p>
