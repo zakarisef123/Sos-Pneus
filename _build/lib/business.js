@@ -117,7 +117,7 @@ const SERVICES = [
     ],
   },
   {
-    slug: 'urgence-crevaison-24-7', icon: 'siren', photo: 'route-nuit',
+    slug: 'urgence-crevaison-24-7', icon: 'siren', photo: 'intervention-nuit',
     name: 'Urgence crevaison 24/7', tag: 'Jour et nuit',
     h1: 'Urgence crevaison 24h/24, 7j/7',
     title: 'Urgence crevaison 24h/24 et 7j/7 en Île-de-France',

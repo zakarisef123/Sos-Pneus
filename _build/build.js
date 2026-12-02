@@ -52,6 +52,7 @@ const PH = {
   'neufs-rayon': { src: '/images/services/pneus-neufs-rayon.webp', w: 165, h: 220, alt: 'Rayonnages de pneus neufs étiquetés' },
   'occasion-pile': { src: '/images/services/pneus-occasion-pile.webp', w: 392, h: 220, alt: 'Piles de pneus d\'occasion contrôlés' },
   'cle-choc': { src: '/images/services/cle-a-choc-roue.webp', w: 330, h: 220, alt: 'Technicien serrant une roue à la clé à choc' },
+  'intervention-nuit': { src: '/images/services/intervention-nuit-carte.webp', w: 615, h: 384, alt: 'Technicien SOS Pneus changeant une roue de nuit avec un cric, au bord de la route', full: '/images/services/intervention-nuit.webp', fw: 675, fh: 1200 },
   'route-nuit': { src: '/images/sos-route-nuit-960.webp', w: 960, h: 362, alt: 'Route éclairée la nuit, dépannage pneu 24h/24' },
   equilibrage: { src: '/assets/img/photo-f36837716-960.webp', set: '/assets/img/photo-f36837716-500.webp 500w, /assets/img/photo-f36837716-960.webp 960w', w: 960, h: 540, alt: 'Machine d\'équilibrage de roues avec un pneu' },
 };
@@ -270,7 +271,7 @@ for (const s of SERVICES) {
     schema: [qaSchema(faq), { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.desc, provider: { '@id': `${BIZ.domain}/#sos` }, areaServed: { '@type': 'State', name: 'Île-de-France' }, url: BIZ.domain + svcUrl(s) }],
     body: `${hero({ crumbs: cr, label: s.tag, h1: esc(s.h1), sub: esc(s.hook) + ' Partout en Île-de-France, 24h/24.', service: s.name })}
 ${facts()}
-<section class="s"><div class="wrap cols"><div class="prose">${s.photo ? `<figure class="svc-fig">${photo(s.photo, '(min-width:980px) 520px, 100vw')}</figure>` : ''}
+<section class="s"><div class="wrap cols"><div class="prose">${s.photo ? (PH[s.photo].full ? `<figure class="svc-fig svc-fig-tall"><img src="${PH[s.photo].full}" width="${PH[s.photo].fw}" height="${PH[s.photo].fh}" alt="${esc(PH[s.photo].alt)}" loading="lazy" decoding="async"></figure>` : `<figure class="svc-fig">${photo(s.photo, '(min-width:980px) 520px, 100vw')}</figure>`) : ''}
 ${s.text.map(([t, p]) => `<h2>${esc(t)}</h2><p>${esc(p)}</p>`).join('')}${warn()}</div>${aside(s)}</div></section>
 <section class="s s-black"><div class="wrap"><div class="title"><span class="label">Le déroulé</span><h2>${esc(s.name)} : comment ça se passe</h2></div>${steps()}</div></section>
 <section class="s s-grey"><div class="wrap"><div class="title"><span class="label">Partout en Île-de-France</span><h2>${esc(s.name)} par département</h2></div><ul class="zones">${DEPTS.map((d) => `<li><a class="zone" href="${svcUrl(s, d)}"><span class="no">${d.code}</span><b>${esc(d.name)}</b><small>${esc(s.name)}</small></a></li>`).join('')}</ul></div></section>

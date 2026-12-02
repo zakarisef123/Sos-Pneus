@@ -515,3 +515,4 @@ a{color:inherit}
 .tile-ph+.tile-in .ic{order:-1}
 .tile-cta .b-call{background:var(--grad-v);color:#111}
 @media (max-width:420px){h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.title,.title>*{min-width:0;max-width:100%}}
+.svc-fig-tall{aspect-ratio:3/4;max-width:380px}
