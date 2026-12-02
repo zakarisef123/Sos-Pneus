@@ -1,6 +1,6 @@
 # SOS Pneus 24/7 — site web
 
-Site statique multi-pages (369 pages), identité propre à SOS Pneus 24/7 (noir, blanc, turquoise, cramoisi, League Spartan).
+Site statique multi-pages (1 366 pages), identité propre à SOS Pneus 24/7 (noir, blanc, turquoise, cramoisi, League Spartan).
 Généré par `_build/build.js` (Node.js, sans dépendance).
 
 ## Modifier
@@ -10,7 +10,7 @@ Généré par `_build/build.js` (Node.js, sans dépendance).
 
 ## Pages
 - `/services/` + 7 services (`/services/pneus-neufs/`…) + 56 pages service × département (`/services/pneus-neufs/essonne-91/`…)
-- `/pneu-creve/` + 8 départements (`/pneu-creve/essonne-91/`) + 288 villes (`/pneu-creve/essonne-91/draveil/`…)
+- `/pneu-creve/` + 8 départements (`/pneu-creve/essonne-91/`) + 1 285 communes, une page chacune (`/pneu-creve/essonne-91/draveil/`…)
 - `/que-faire-pneu-creve/`, `/faq/`, `/contact/`, `/plan-du-site/`, `/mentions-legales/`, `/merci/`, `/404.html`
 
 ## Mise en ligne

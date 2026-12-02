@@ -25,9 +25,10 @@ ALL.forEach((c) => {
   c.label = m ? `Paris ${m[1]}${m[1] === '1' ? 'er' : 'e'}` : c.nom;
   c.d = deptBy[c.dep];
 });
-const keep = (c) => c.arr || c.pop >= 15000 || (c.dep === '91' && c.pop >= 6000) || (['77', '94'].includes(c.dep) && c.pop >= 9000);
+const keep = () => true; // une page pour chaque commune d'Île-de-France
 const CITIES = ALL.filter(keep);
-CITIES.forEach((c) => { c.slug = slugify(c.label); c.url = `${c.d.url}${c.slug}/`; });
+const seenSlug = new Set();
+CITIES.forEach((c) => { let sl = slugify(c.label); if (seenSlug.has(c.dep + sl)) sl += '-' + c.code; seenSlug.add(c.dep + sl); c.slug = sl; c.url = `${c.d.url}${c.slug}/`; });
 const byPop = (a, b) => b.pop - a.pop;
 const citiesOf = (code) => CITIES.filter((c) => c.dep === code).sort((a, b) => (a.arr && b.arr ? a.arr - b.arr : byPop(a, b)));
 const hash = (s) => [...s].reduce((h, ch) => (h * 33 + ch.charCodeAt(0)) >>> 0, 11);
@@ -173,7 +174,7 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 <div class="sos-bar"><div class="wrap"><span class="blink" aria-hidden="true"></span>Urgence crevaison 24/7 · <a href="${TEL}">${BIZ.phone}</a></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/images/logo-sos-pneus-256.webp" width="52" height="52" alt=""><span><b>SOS Pneus <span>24/7</span></b><small>Dépannage pneu mobile · Île-de-France</small></span></a>
-<nav class="menu" aria-label="Menu principal"><a href="/services/"${cur('services')}>Services</a><a href="/pneu-creve/"${cur('zones')}>Zones</a><a href="/que-faire-pneu-creve/"${cur('guide')}>Pneu crevé ?</a><a href="/faq/"${cur('faq')}>FAQ</a><a href="/contact/"${cur('contact')}>Contact</a></nav>
+<nav class="menu" aria-label="Menu principal"><div class="dd"><a href="/services/"${cur('services')} aria-haspopup="true">Services${icon('chevron-down')}</a><div class="dd-menu"><span class="dd-t">Nos services</span>${SERVICES.map((x) => `<a href="${svcUrl(x)}"><b>${icon(x.icon)}</b><span>${esc(x.name)}<small>${esc(x.tag)}</small></span></a>`).join('')}<a class="dd-all" href="/services/">Tous nos services${icon('arrow-right')}</a></div></div><div class="dd"><a href="/pneu-creve/"${cur('zones')} aria-haspopup="true">Zones${icon('chevron-down')}</a><div class="dd-menu"><span class="dd-t">Départements</span>${DEPTS.map((d) => `<a href="${d.url}"><b>${d.code}</b><span>${esc(d.name)}<small>${citiesOf(d.code).length} ${d.code === '75' ? 'arrondissements' : 'villes'}</small></span></a>`).join('')}<a class="dd-all" href="/pneu-creve/">Toutes les villes${icon('arrow-right')}</a></div></div><a href="/que-faire-pneu-creve/"${cur('guide')}>Pneu crevé ?</a><a href="/faq/"${cur('faq')}>FAQ</a><a href="/contact/"${cur('contact')}>Contact</a></nav>
 <div class="top-cta"><a class="b b-call" href="${TEL}">${icon('phone')}<span>Appeler</span><span class="num">${BIZ.phone}</span></a><button class="burger" type="button" data-open-menu aria-controls="panel" aria-expanded="false" aria-label="Ouvrir le menu">${icon('menu')}</button></div>
 </div></header>
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu"><div class="panel-top"><a class="brand" href="/" style="color:#fff"><img src="/images/logo-sos-pneus-256.webp" width="44" height="44" alt=""><b>SOS Pneus <span style="color:var(--crimson)">24/7</span></b></a><button class="burger" type="button" data-close-menu aria-label="Fermer le menu">${icon('x')}</button></div>
@@ -305,7 +306,7 @@ for (const d of DEPTS) {
 ${facts()}
 <section class="s"><div class="wrap"><div class="title"><span class="label">${esc(d.name)}</span><h2>Nos services ${esc(d.in)}</h2></div>${tiles(d)}</div></section>
 <section class="s s-grey"><div class="wrap"><div class="title"><span class="label">Villes desservies</span><h2>Pneu crevé dans les villes ${esc(d.de)}</h2></div><ul class="chips">${dc.map((c) => `<li><a href="${c.url}">${esc(c.label)}</a></li>`).join('')}</ul>
-${d.code !== '75' ? `<details class="qa" style="margin-top:28px;max-width:none"><summary>Les ${all.length} communes ${esc(d.de)}</summary><div class="a"><ul class="chips plain">${all.map((c) => `<li><span>${esc(c.label)}</span></li>`).join('')}</ul></div></details>` : ''}</div></section>
+</div></section>
 <section class="s"><div class="wrap"><div class="title"><span class="label">Autres départements</span><h2>Partout en Île-de-France</h2></div>${zonesList(d.code)}</div></section>
 ${qaSection(faq, `Pneu crevé ${esc(d.in)} : FAQ`)}
 ${callBand(`Pneu crevé ${esc(d.in)} ? Appelez`)}`,
@@ -343,7 +344,7 @@ for (const c of CITIES) {
 ${facts()}
 <section class="s"><div class="wrap"><div class="title"><span class="label">À ${esc(c.label)}</span><h2>Nos interventions à ${esc(c.label)}</h2></div>${tiles(d, c)}</div></section>
 <section class="s s-grey"><div class="wrap cols"><div class="prose"><h2>Dépannage pneu à ${esc(c.label)} et autour</h2>
-<p>${esc(pick(A, c.code, 1)(c))}</p><p>${esc(pick(B, c.code)(c, listFr(rs)))}${c.arr ? '' : ` ${esc(c.label)} compte ${fmt(c.pop)} habitants : crevaisons et pneus abîmés y arrivent à toute heure.`}</p>
+<p>${esc(pick(A, c.code, 1)(c))}</p><p>${esc(pick(B, c.code)(c, listFr(rs)))}${c.arr || c.pop < 5000 ? '' : ` ${esc(c.label)} compte ${fmt(c.pop)} habitants : crevaisons et pneus abîmés y arrivent à toute heure.`}</p>
 <p>On intervient aussi ${c.arr ? 'dans les arrondissements voisins' : 'dans les communes voisines'} : ${nb.map((x) => { const pg = pageOf(x); return pg ? `<a href="${pg.url}">${esc(pg.label)}</a>` : esc(x.label); }).join(', ')}.</p>
 <p>Besoin d'un pneu ? Choisissez un <a href="${svcUrl(SERVICES[2], d)}">pneu neuf</a> ou un <a href="${svcUrl(SERVICES[3], d)}">pneu d'occasion contrôlé</a>, monté et équilibré sur place.</p>${warn()}</div>${aside()}</div></section>
 <section class="s s-black"><div class="wrap cols"><div><div class="title"><span class="label">Le plus rapide</span><h2>Votre position en un geste</h2></div>${steps(`à ${c.label}`)}</div>${reach()}</div></section>
