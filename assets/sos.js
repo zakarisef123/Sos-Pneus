@@ -57,10 +57,16 @@
     });
   });
 
-  /* Mesure (seulement si gtag est installé) */
+  /* Mesure : événements envoyés à Google Tag Manager (balises Google Ads configurées dans GTM) */
+  function push(n, a) {
+    window.dataLayer = window.dataLayer || [];
+    var z = a.closest('header,footer,section,.sos-bar,.panel');
+    window.dataLayer.push({ event: n, link_url: a.href, link_location: z ? (z.className.split(' ')[0] || z.tagName.toLowerCase()) : 'page', page_path: location.pathname });
+  }
   d.addEventListener('click', function (e) {
-    var a = e.target.closest('a'); if (!a || typeof gtag !== 'function') return;
-    if (a.href.indexOf('tel:') === 0) gtag('event', 'clic_appel');
-    else if (a.href.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp');
+    var a = e.target.closest('a'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) push('clic_appel', a);
+    else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) push('clic_whatsapp', a);
   });
 })();

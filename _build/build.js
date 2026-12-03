@@ -164,7 +164,10 @@ function layout(p) {
   const url = BIZ.domain + p.path;
   const schemas = [org(), ...(p.crumbs && p.crumbs.length > 1 ? [crumbSchema(p.crumbs)] : []), ...(p.schema || [])];
   const cur = (k) => (p.nav === k ? ' aria-current="page"' : '');
-  const tag = BIZ.adsId || BIZ.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${BIZ.adsId || BIZ.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${BIZ.adsId ? `gtag('config','${BIZ.adsId}');` : ''}${BIZ.ga4 ? `gtag('config','${BIZ.ga4}');` : ''}</script>` : '';
+  const tag = BIZ.gtm ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${BIZ.gtm}');</script>
+<!-- End Google Tag Manager -->` : '';
+  const tagNoscript = BIZ.gtm ? `<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${BIZ.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n` : '';
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -190,7 +193,7 @@ ${tag}
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
+${tagNoscript}<a class="skip" href="#main">Aller au contenu</a>
 <div class="sos-bar"><div class="wrap"><span class="blink" aria-hidden="true"></span>Urgence crevaison 24/7 · <a href="${TEL}" aria-label="Appeler SOS Pneus">${icon('phone')} Appeler</a></div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/images/logo-sos-pneus-256.webp" width="52" height="52" alt=""><span><b>SOS Pneus <span>24/7</span></b><small>Dépannage pneu mobile · Île-de-France</small></span></a>

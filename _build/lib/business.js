@@ -14,8 +14,10 @@ const BIZ = {
   formEmail: '',
   // Avis Google : renseigner note, nombre et lien pour afficher la section avis (rien n'est inventé).
   google: { rating: '', count: 0, maps: '', reviews: [] },
-  // Mesure d'audience (facultatif) : identifiants Google Ads / GA4.
-  adsId: '', ga4: '',
+  // Mesure : tout passe par Google Tag Manager (conteneur ci-dessous). Les balises Google Ads
+  // (AW-17653868205 : clic appel, clic WhatsApp, appels depuis le site) sont configurées dans GTM,
+  // pas dans le code. Le site envoie seulement des événements dataLayer : clic_appel, clic_whatsapp.
+  gtm: 'GTM-P5CN637X',
 };
 
 const SERVICES = [
