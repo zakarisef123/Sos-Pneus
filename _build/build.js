@@ -6,6 +6,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { BIZ, SERVICES, DEPTS, FAQ } = require('./lib/business');
 const { esc, slugify, icon, app, PAY } = require('./lib/ui');
+const CONSENT = require('./lib/consent');
 
 const ROOT = path.join(__dirname, '..');
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -164,7 +165,8 @@ function layout(p) {
   const url = BIZ.domain + p.path;
   const schemas = [org(), ...(p.crumbs && p.crumbs.length > 1 ? [crumbSchema(p.crumbs)] : []), ...(p.schema || [])];
   const cur = (k) => (p.nav === k ? ' aria-current="page"' : '');
-  const tag = BIZ.gtm ? `<!-- Google Tag Manager -->
+  const tag = BIZ.gtm ? `${CONSENT.headScript()}
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${BIZ.gtm}');</script>
 <!-- End Google Tag Manager -->` : '';
   const tagNoscript = BIZ.gtm ? `<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${BIZ.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n` : '';
@@ -215,11 +217,12 @@ ${p.body}
 <div><h4>Zones</h4><ul>${DEPTS.map((d) => `<li><a href="${d.url}">Pneu crevé ${esc(d.name)} (${d.code})</a></li>`).join('')}</ul></div>
 <div><h4>Horaires</h4><table class="hours"><tbody>${['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'].map((j) => `<tr><td>${j}</td><td>24h/24</td></tr>`).join('')}</tbody></table></div>
 </div>
-<div class="foot-b"><span>© ${new Date().getFullYear()} ${BIZ.name} · ${BIZ.city}, Île-de-France<br><small>${CREDITS}</small></span><span><a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/mentions-legales/">Mentions légales</a></span></div>
+<div class="foot-b"><span>© ${new Date().getFullYear()} ${BIZ.name} · ${BIZ.city}, Île-de-France<br><small>${CREDITS}</small></span><span><a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a> · <a href="/plan-du-site/">Plan du site</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="#" data-cc>Gérer les cookies</a></span></div>
 </div></footer>
 <nav class="mbar" aria-label="Appel rapide"><a class="b b-call b-stack" href="${TEL}"><span style="display:inline-flex;gap:8px;align-items:center">${icon('phone')}Appeler</span><small>24h/24</small></a><a class="b b-wa sq" href="${WA()}" target="_blank" rel="noopener" aria-label="WhatsApp">${app('wa')}</a><a class="b b-teal sq" href="/contact/#demande" data-open-form aria-label="Demander un devis">${icon('clipboard-list')}</a></nav>
 ${dialog()}
 <script src="/assets/sos.js?v=${v}" defer></script>
+${CONSENT.banner({ bg: 'var(--white)', text: 'var(--ink)', muted: 'var(--ink-2)', line: 'var(--line)', accent: 'var(--crimson)', accentText: '#fff', radius: '6px', font: 'var(--body)' })}
 </body>
 </html>
 `;
@@ -417,6 +420,7 @@ add({
   body: `${hero({ crumbs: [H, ['Mentions légales', '/mentions-legales/']], label: 'Informations', h1: 'Mentions légales', sub: '' })}<section class="s"><div class="wrap"><div class="prose">
 <h2>Éditeur</h2><p>${BIZ.name} — ${BIZ.city}, France. Téléphone : ${BIZ.phone}.<!-- À compléter : raison sociale, SIRET, adresse, directeur de la publication. --></p>
 <h2>Données personnelles</h2><p>Les informations envoyées par téléphone, WhatsApp ou formulaire servent uniquement à traiter votre demande.</p>
+${CONSENT.legal(BIZ.name)}
 <h2>Crédits</h2><p>${CREDITS} Icônes : Lucide (ISC) et Simple Icons (CC0).</p></div></div></section>`,
 });
 add({
