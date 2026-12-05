@@ -58,10 +58,23 @@
   });
 
   /* Mesure : événements envoyés à Google Tag Manager (balises Google Ads configurées dans GTM) */
+  /* Anti-clics fantômes : l'événement n'est envoyé que si le téléphone ouvre vraiment l'appel ou WhatsApp
+     (la page passe en arrière-plan dans les 8 s). Un « Annuler » sur iPhone ou une touche par erreur ne compte pas.
+     Un seul envoi par type et par page vue. */
+  var sent = {};
+  function onLeave(n, cb) {
+    if (sent[n]) return;
+    var done = false, t;
+    function off() { d.removeEventListener('visibilitychange', vis); window.removeEventListener('pagehide', go); clearTimeout(t); }
+    function go() { if (done) return; done = true; off(); sent[n] = true; cb(); }
+    function vis() { if (d.visibilityState === 'hidden') go(); }
+    d.addEventListener('visibilitychange', vis); window.addEventListener('pagehide', go);
+    t = setTimeout(function () { done = true; off(); }, 8000);
+  }
   function push(n, a) {
-    window.dataLayer = window.dataLayer || [];
     var z = a.closest('header,footer,section,.sos-bar,.panel');
-    window.dataLayer.push({ event: n, link_url: a.href, link_location: z ? (z.className.split(' ')[0] || z.tagName.toLowerCase()) : 'page', page_path: location.pathname });
+    var data = { event: n, link_url: a.href, link_location: z ? (z.className.split(' ')[0] || z.tagName.toLowerCase()) : 'page', page_path: location.pathname };
+    onLeave(n, function () { window.dataLayer = window.dataLayer || []; window.dataLayer.push(data); });
   }
   d.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
