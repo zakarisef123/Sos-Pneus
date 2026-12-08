@@ -66,5 +66,14 @@
 <style>#cc{position:fixed;z-index:2147483000;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;max-width:440px;margin:0 auto;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:12px 14px;font:400 13.5px/1.45 var(--body)}#cc[hidden]{display:none}#cc h2{display:none}#cc p{margin:0 0 10px;color:var(--ink-2)}#cc p a{color:inherit;text-decoration:underline}#cc .cc-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cc button{appearance:none;font:inherit;font-weight:700;font-size:14px;min-height:40px;border-radius:6px;cursor:pointer;border:1.5px solid var(--crimson);padding:0 12px}#cc .cc-n{background:transparent;color:var(--ink)}#cc .cc-y{background:var(--crimson);color:#fff}#cc button:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}@media (min-width:700px){#cc{top:auto;left:20px;right:auto;bottom:20px;margin:0;padding:18px 18px 16px;font-size:14.5px}#cc h2{display:block;font:inherit;font-weight:700;font-size:15.5px;margin:0 0 6px;color:var(--ink)}#cc p{margin-bottom:14px}#cc button{min-height:46px;font-size:15px}}</style>
 <div id="cc" role="dialog" aria-labelledby="cc-t" aria-describedby="cc-d" hidden><h2 id="cc-t">Cookies</h2><p id="cc-d">Avec votre accord, des cookies Google (Analytics et Ads) mesurent l'audience et l'efficacité de nos annonces. Refuser n'empêche pas d'appeler ni d'utiliser le site. Modifiable à tout moment via « Gérer les cookies » en bas de page. <a href="/mentions-legales/#cookies">En savoir plus</a></p><div class="cc-b"><button type="button" class="cc-n">Tout refuser</button><button type="button" class="cc-y">Tout accepter</button></div></div>
 <script>(function(){var b=document.getElementById('cc');if(!b)return;var g={ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'},d={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};function save(v){try{localStorage.setItem('cc_v1',JSON.stringify({v:v,t:Date.now()}))}catch(e){}gtag('consent','update',v==='y'?g:d);dataLayer.push({event:'consent_update',consent_choice:v==='y'?'accepte':'refuse'});b.hidden=true}b.querySelector('.cc-y').onclick=function(){save('y')};b.querySelector('.cc-n').onclick=function(){save('n')};if(!window.__cc)b.hidden=false;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cc]');if(a){e.preventDefault();b.hidden=false;b.querySelector('.cc-n').focus()}})})();</script>
+<!-- Clixtell Tracking Code -->
+<script type='text/javascript'>
+var script=document.createElement('script');
+var prefix=document.location.protocol;
+script.async=true;script.type='text/javascript';
+var target=prefix + '//scripts.clixtell.com/track.js';
+script.src=target;var elem=document.head;
+elem.appendChild(script);
+</script>
 </body>
 </html>

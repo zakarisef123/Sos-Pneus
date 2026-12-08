@@ -223,6 +223,15 @@ ${p.body}
 ${dialog()}
 <script src="/assets/sos.js?v=${v}" defer></script>
 ${CONSENT.banner({ bg: 'var(--white)', text: 'var(--ink)', muted: 'var(--ink-2)', line: 'var(--line)', accent: 'var(--crimson)', accentText: '#fff', radius: '6px', font: 'var(--body)' })}
+<!-- Clixtell Tracking Code -->
+<script type='text/javascript'>
+var script=document.createElement('script');
+var prefix=document.location.protocol;
+script.async=true;script.type='text/javascript';
+var target=prefix + '//scripts.clixtell.com/track.js';
+script.src=target;var elem=document.head;
+elem.appendChild(script);
+</script>
 </body>
 </html>
 `;
