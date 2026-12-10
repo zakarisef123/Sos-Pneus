@@ -1,3 +1,22 @@
+/* Suivi serveur des contacts : mémorise le clic d'annonce (gclid) pour la session, puis signale chaque appel
+   ou WhatsApp confirmé à /api/lead. Fonctionne même si les cookies sont refusés (sessionStorage, effacé à la
+   fermeture de l'onglet). Sert à importer les contacts dans Google Ads. */
+(function () {
+  var K = 'ads_clk';
+  try {
+    var q = new URLSearchParams(location.search), g = q.get('gclid'), b = q.get('gbraid'), w = q.get('wbraid');
+    if (g || b || w) sessionStorage.setItem(K, JSON.stringify({ g: g || '', b: b || '', w: w || '', c: q.get('gad_campaignid') || '', t: Date.now(), l: location.pathname }));
+  } catch (e) {}
+  window.srvLead = function (n) {
+    var s = null;
+    try { s = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {}
+    var body = JSON.stringify({ e: n, p: location.pathname, ad: s });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/lead', new Blob([body], { type: 'text/plain' }))))
+        fetch('/api/lead', { method: 'POST', body: body, keepalive: true });
+    } catch (e) {}
+  };
+})();
 /* SOS Pneus 24/7 — interactions (sans dépendance) */
 (function () {
   var d = document, WA = 'https://wa.me/33630571760?text=';
@@ -74,7 +93,7 @@
   function push(n, a) {
     var z = a.closest('header,footer,section,.sos-bar,.panel');
     var data = { event: n, link_url: a.href, link_location: z ? (z.className.split(' ')[0] || z.tagName.toLowerCase()) : 'page', page_path: location.pathname };
-    onLeave(n, function () { window.dataLayer = window.dataLayer || []; window.dataLayer.push(data); });
+    onLeave(n, function () { window.dataLayer = window.dataLayer || []; window.dataLayer.push(data); if (window.srvLead) window.srvLead(n); });
   }
   d.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
